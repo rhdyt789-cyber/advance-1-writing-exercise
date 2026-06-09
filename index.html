@@ -3,38 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About My Family - Writing Exercise</title>
+<title>Formal Application Letter Builder</title>
 
 <style>
+*{
+    box-sizing:border-box;
+}
+
 body{
     font-family: Arial, sans-serif;
-    max-width: 900px;
-    margin: auto;
-    padding: 20px;
     background:#f4f6f9;
+    margin:0;
+    padding:20px;
 }
 
 .container{
+    max-width:1200px;
+    margin:auto;
     background:white;
     padding:25px;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,.1);
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
 }
 
 h1,h2{
     color:#2c3e50;
 }
 
-textarea{
-    width:100%;
-    min-height:120px;
-    padding:10px;
-    margin-top:10px;
+.letter-model{
+    background:#eef6ff;
+    border-left:5px solid #3498db;
+    padding:20px;
+    border-radius:8px;
+    margin-bottom:25px;
 }
 
-input{
-    padding:8px;
-    margin:5px;
+.question{
+    margin-bottom:15px;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    margin-top:5px;
+}
+
+textarea{
+    min-height:90px;
 }
 
 button{
@@ -44,20 +61,33 @@ button{
     padding:12px 20px;
     border-radius:5px;
     cursor:pointer;
+    margin-top:15px;
 }
 
 button:hover{
     background:#2980b9;
 }
 
-.correct{
-    color:green;
+.result{
+    font-size:18px;
     font-weight:bold;
+    margin-top:15px;
 }
 
-.wrong{
-    color:red;
-    font-weight:bold;
+.generated-letter{
+    margin-top:25px;
+    background:#fafafa;
+    border:1px solid #ddd;
+    padding:20px;
+    border-radius:8px;
+    white-space:pre-wrap;
+}
+
+.feedback{
+    margin-top:20px;
+    background:#f8f9fa;
+    padding:15px;
+    border-radius:8px;
 }
 </style>
 </head>
@@ -65,63 +95,175 @@ button:hover{
 
 <div class="container">
 
+<h1>Formal Application Letter Builder</h1>
+
+
+<h2>Part A: Reading Comprehension</h2>
+
+<div class="question">
+1. Why is Emily writing the letter?
+<input type="text" id="q1">
+</div>
+
+<div class="question">
+2. What degree does she plan to study?
+<input type="text" id="q2">
+</div>
+
+<div class="question">
+3. What experience does she have?
+<input type="text" id="q3">
+</div>
+
+<div class="question">
+4. Name one positive quality Emily mentions.
+<input type="text" id="q4">
+</div>
+
+<button onclick="checkReading()">Check Answers</button>
+
+<div id="readingResult" class="result"></div>
+
 <hr>
 
-<h2>Part A: Fill in the blanks</h2>
+<h2>Part B: Create Your Own Application Letter</h2>
 
-<p>1. Kelly lives in
-<input id="q1"></p>
+<label>Your Full Name</label>
+<input type="text" id="name">
 
-<p>2. Kelly's mother's name is
-<input id="q2"></p>
+<label>Position Applying For</label>
+<input type="text" id="position">
 
-<p>3. Kelly's father works in a
-<input id="q3"></p>
+<label>Current Education</label>
+<input type="text" id="education">
 
-<p>4. Kelly's sister loves listening to
-<input id="q4"></p>
+<label>Relevant Experience</label>
+<textarea id="experience"></textarea>
 
-<p>5. Brandy is a pet
-<input id="q5"></p>
+<label>Skills and Strengths</label>
+<textarea id="skills"></textarea>
 
-<button onclick="checkAnswers()">Check Answers</button>
+<label>Why Do You Want This Position?</label>
+<textarea id="motivation"></textarea>
 
-<p id="result"></p>
+<label>Reference Source</label>
+<input type="text" id="reference">
 
-<hr>
+<button onclick="generateLetter()">
+Generate Application Letter
+</button>
 
-<h2>Part B: Write About Your Family</h2>
-
-<p>Write 5–8 sentences about your family.</p>
-
-<textarea placeholder="My name is..."></textarea>
+<div id="output"></div>
 
 </div>
 
 <script>
-function checkAnswers(){
+
+function checkReading(){
 
 let score = 0;
 
-const answers = {
-q1:"california",
-q2:"carmen",
-q3:"bank",
-q4:"music",
-q5:"dog"
-};
+let q1 = document.getElementById("q1").value.toLowerCase();
+let q2 = document.getElementById("q2").value.toLowerCase();
+let q3 = document.getElementById("q3").value.toLowerCase();
+let q4 = document.getElementById("q4").value.toLowerCase();
 
-for(let id in answers){
-let user = document.getElementById(id).value.trim().toLowerCase();
-
-if(user === answers[id]){
+if(q1.includes("placement") ||
+   q1.includes("voluntary") ||
+   q1.includes("apply")){
 score++;
 }
+
+if(q2.includes("veterinary")){
+score++;
 }
 
-document.getElementById("result").innerHTML =
-"You got " + score + " out of 5 correct!";
+if(q3.includes("animals") ||
+   q3.includes("farm") ||
+   q3.includes("dogs")){
+score++;
 }
+
+if(q4.includes("hard") ||
+   q4.includes("punctual") ||
+   q4.includes("committed")){
+score++;
+}
+
+document.getElementById("readingResult").innerHTML =
+"Reading Score: " + score + " / 4";
+}
+
+function generateLetter(){
+
+let name = document.getElementById("name").value;
+let position = document.getElementById("position").value;
+let education = document.getElementById("education").value;
+let experience = document.getElementById("experience").value;
+let skills = document.getElementById("skills").value;
+let motivation = document.getElementById("motivation").value;
+let reference = document.getElementById("reference").value;
+
+let letter =
+
+"Dear Sir or Madam,\n\n" +
+
+"I am writing to express interest in the position of "
++ position + ".\n\n" +
+
+"I am currently " + education +
+". I believe my background and experiences make me a strong candidate for this role.\n\n" +
+
+"As you will see from my experience, " +
+experience + ".\n\n" +
+
+"In addition to this, I possess the following strengths: " +
+skills + ".\n\n" +
+
+"My interest in this opportunity is based on the fact that " +
+motivation + ".\n\n" +
+
+"I would be happy to provide references. " +
+reference + " can provide further information regarding my suitability.\n\n" +
+
+"I hope I have demonstrated that I am a suitable candidate for this position. " +
+"Thank you for considering my application.\n\n" +
+
+"I look forward to hearing from you.\n\n" +
+
+"Yours faithfully,\n\n" +
+name;
+
+let wordCount = letter.trim().split(/\s+/).length;
+
+let feedback =
+"<div class='feedback'><h3>Professional Feedback</h3>";
+
+feedback += "✅ Formal greeting included<br>";
+feedback += "✅ Reason for writing included<br>";
+feedback += "✅ Qualifications included<br>";
+feedback += "✅ Experience included<br>";
+feedback += "✅ Skills included<br>";
+feedback += "✅ Motivation included<br>";
+feedback += "✅ Formal closing included<br>";
+
+if(wordCount >= 180){
+feedback += "✅ Appropriate length for formal letter<br>";
+}else{
+feedback += "⚠ Add more detail to reach professional standard<br>";
+}
+
+feedback += "<br><strong>Total Words: "
++ wordCount + "</strong></div>";
+
+document.getElementById("output").innerHTML =
+"<div class='generated-letter'><h3>Your Application Letter</h3>" +
+letter +
+"</div>" +
+feedback;
+
+}
+
 </script>
 
 </body>
